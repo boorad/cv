@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { Text } from "../ui/Text";
 import { categories } from "./Experiences";
@@ -23,30 +23,38 @@ export function Details({ experience }: DetailsProps) {
         <View style={styles.container}>
             <Text style={styles.title}>{experience.company}</Text>
             <Text style={styles.subtitle}>{experience.position}</Text>
-            
-            <View style={styles.section}>
-                <Text style={styles.label}>Category:</Text>
-                <Text>{categories[experience.category as keyof typeof categories]?.label || experience.category}</Text>
-            </View>
-            
-            <View style={styles.section}>
-                <Text style={styles.label}>Duration:</Text>
-                <Text>{experience.start_date} - {experience.end_date || 'Present'}</Text>
-            </View>
-            
-            {experience.acquired && (
+            <ScrollView>
                 <View style={styles.section}>
-                    <Text style={styles.label}>Acquired By:</Text>
-                    <Text>{experience.acquired}</Text>
+                    <Text style={styles.label}>Category:</Text>
+                    <Text>{categories[experience.category as keyof typeof categories]?.label || experience.category}</Text>
                 </View>
-            )}
-            
-            {experience.description && (
+                
                 <View style={styles.section}>
-                    <Text style={styles.label}>Description:</Text>
-                    <Text>{experience.description}</Text>
+                    <Text style={styles.label}>Duration:</Text>
+                    <Text>{experience.start_date} - {experience.end_date || 'Present'}</Text>
                 </View>
-            )}
+                
+                {experience.acquired && (
+                    <View style={styles.section}>
+                        <Text style={styles.label}>Acquired By:</Text>
+                        <Text>{experience.acquired}</Text>
+                    </View>
+                )}
+                
+                {experience.summary && (
+                    <View style={styles.section}>
+                        <Text style={styles.label}>Summary:</Text>
+                        <Text style={styles.content}>{experience.summary}</Text>
+                    </View>
+                )}
+                
+                {experience.description && (
+                    <View style={styles.section}>
+                        <Text style={styles.label}>Description:</Text>
+                        <Text style={styles.content}>{experience.description}</Text>
+                    </View>
+                )}
+            </ScrollView>
         </View>
     );
 }
@@ -78,5 +86,8 @@ const styles = StyleSheet.create((theme) => ({
     label: {
         fontWeight: 'bold',
         marginBottom: 3,
+    },
+    content: {
+        lineHeight: 20,
     },
 }));

@@ -10,6 +10,8 @@ const light = {
     arch0: '#a8d1ff',  // Light blue
     arch1: '#b8e0ff',  // Very light blue (lighter than arch0)
     arch2: '#0055cc',  // Deep blue
+    arch1_foreground: '#222',  // Foreground color for arch1
+    arch2_foreground: '#eee',  // Foreground color for arch2
   },
   // functions, external imports, etc.
   gap: (v: number) => v * 8,
@@ -23,6 +25,8 @@ const dark = {
     arch0: '#2c4c6e',  // Dark blue
     arch1: '#3a5980',  // Medium blue for dark mode (lighter)
     arch2: '#70b5ff',  // Bright blue for dark mode
+    arch1_foreground: '#eee',  // Foreground color for arch1
+    arch2_foreground: '#222',  // Foreground color for arch2
   },
   gap: (v: number) => v * 8,
 };

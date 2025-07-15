@@ -27,32 +27,20 @@ export function ArchitectedColumn({ experience, isSelected = false }: Architecte
     return value === 2 ? 18 : 16;
   };
   
+  // Get foreground color based on value
+  const getForegroundColor = (value: number | undefined) => {
+    if (!value || value <= 0) return theme.colors.primary;
+    return value === 2 ? theme.colors.arch2_foreground : theme.colors.arch1_foreground;
+  };
+  
   // Get wrapper style based on value
   const getWrapperStyle = (value: number | undefined) => {
     if (!value || value <= 0) return {};
     
-    // Add a border for level 2
-    if (value === 2) {
-      return {
-        borderWidth: 1,
-        borderColor: '#ffffff', // White border for level 2
-      };
-    }
-    
-    return {};
-  };
-  
-  // Get icon foreground color based on value
-  const getIconForegroundColor = (value: number | undefined) => {
-    if (!value || value <= 0) return theme.colors.primary;
-    
-    // Use white for level 2, primary color for level 1
-    if (value === 2) {
-      return '#ffffff'; // White for level 2
-    }
-    
-    // For level 1 or when selected
-    return isSelected ? theme.colors.background : theme.colors.primary;
+    return {
+      borderWidth: 1,
+      borderColor: getForegroundColor(value),
+    };
   };
 
   return (
@@ -67,7 +55,7 @@ export function ArchitectedColumn({ experience, isSelected = false }: Architecte
           ]}>
             <Database 
               size={getIconSize(data)} 
-              color={getIconForegroundColor(data)} 
+              color={getForegroundColor(data)} 
             />
           </View>
         ) : (
@@ -83,7 +71,7 @@ export function ArchitectedColumn({ experience, isSelected = false }: Architecte
           ]}>
             <Code 
               size={getIconSize(app)} 
-              color={getIconForegroundColor(app)} 
+              color={getForegroundColor(app)} 
             />
           </View>
         ) : (
@@ -99,7 +87,7 @@ export function ArchitectedColumn({ experience, isSelected = false }: Architecte
           ]}>
             <Server 
               size={getIconSize(devops)} 
-              color={getIconForegroundColor(devops)} 
+              color={getForegroundColor(devops)} 
             />
           </View>
         ) : (
@@ -115,7 +103,7 @@ export function ArchitectedColumn({ experience, isSelected = false }: Architecte
           ]}>
             <Rocket 
               size={getIconSize(gotomarket)} 
-              color={getIconForegroundColor(gotomarket)} 
+              color={getForegroundColor(gotomarket)} 
             />
           </View>
         ) : (
