@@ -1,5 +1,43 @@
 {
   "name": "Brad Anderson",
+  "summary": [
+    "Software and data graybeard with over 30 years making technology teams, products and services.  Still hands-on-keyboard.",
+    "I started out at RMS as employee #1.  With restaurant chain raw data, I layered data warehousing best practices to make menu item pricing adjustments based on demand, not food cost.  This maximized profits for the restaurant chains and the firm was wildly successful.  It still operates today.",
+    "This led to my first solo startup, offering hosted business intelligence to restaurant chains, instead of just the pricing analytics from RMS. Application service provider Mirus acquired the company in 2001 and I headed up technology for them.  They are still one of the largest vendors in the foodservice industry today.",
+    "Upon reading the Google papers for Bigtable, File System, and MapReduce, I joined the Hadoop community with open source patches to Hadoop and HBase.  I continued to consult and eventually joined MapR as a sales engineer.  This was so I could experiment with go-to-market strategies for the future.  I also used these new data systems to revamp data platforms at Liaison, Kabbage, and AirSage.",
+    "My focus shifted to application and presentation layers.  At AirSage I joined as COO, and the team added a beautiful visualization layer on the otherwise bland data output via files.  Location data was brought to life with the new product.  I was also creating mobile applications as hobbies, including Spicy Golf, a mobile app that tracks complex golf points games.",
+    "More recently, I have continued using all facets of technology: data, applications, devops, and go-to-market strategies. After massive scale data work at Jump Trading and devops work at Fragile, I have been consulting for Margelo and Garden Computing, helping them and their customers build performant mobile applications in React Native.",
+    "I served on the Board of Directors for OnKoL, offering a medical device hub that allows seniors to age in-home via device and provider connectivity.  I am excited to see what Electronic Caregiver does with the acquisition in the near future."
+  ],
+  "skills": [
+    { "name": "Technology Architecture", "level": 5 },
+    { "name": "Technical Leadership", "level": 5 },
+    { "name": "Data Engineering", "level": 5 },
+    { "name": "Application Development", "level": 4 },
+    { "name": "DevOps", "level": 4 },
+    { "name": "Go to Market Strategy", "level": 2 }
+  ],
+  "education": [
+    { "institution": "Cornell University", "degree": "Bachelor of Science", "year": "1994" }
+  ],
+  "open_source": [
+    { 
+        "name": "react-native-quick-crypto", 
+        "description": "Accelerated cryptography algorithms (hundreds of times faster) for mobile applications using React Native.  C++ code for the crypto operations interfaces with the Javascript side for integration into React Native applications.", 
+        "role": "maintainer" 
+    },
+    { 
+        "name": "jazz-tools", 
+        "description": "Toolkit for building backendless applications - CRDTs, sync engine, etc.", 
+        "role": "contributor" 
+    }
+  ],
+  "links": [
+    { "name": "Github", "link": "https://github.com/boorad" },
+    { "name": "LinkedIn", "link": "https://linkedin.com/in/boorad" },
+    { "name": "X", "link": "https://x.com/boorad" }
+  ],
+  "interests": [],
   "experiences": [
     {
         "company": "Revenue Management Systems",
@@ -21,7 +59,7 @@
         "position": "Founder",
         "start_date": "1998-07-01",
         "end_date": "2001-04-01",
-        "summary": "",
+        "summary": "Hosted business intelligence platform for restaurant chains",
         "description": "",
         "category": "entrepreneurial",
         "acquired": "Mirus",
@@ -40,8 +78,8 @@
         "description": "",
         "category": "entrepreneurial",
         "acquired": "",
-        "data": 1,
-        "app": 1,
+        "data": 2,
+        "app": 2,
         "devops": 0,
         "gotomarket": 0,
         "other": 0
@@ -70,10 +108,10 @@
         "description": "",
         "category": "entrepreneurial",
         "acquired": "Sensus",
-        "data": 1,
-        "app": 1,
-        "devops": 1,
-        "gotomarket": 1,
+        "data": 2,
+        "app": 2,
+        "devops": 2,
+        "gotomarket": 2,
         "other": 0
     },
     {
@@ -85,7 +123,7 @@
         "description": "",
         "category": "entrepreneurial",
         "acquired": "Live Vote",
-        "data": 1,
+        "data": 2,
         "app": 1,
         "devops": 0,
         "gotomarket": 0,
@@ -103,7 +141,7 @@
         "data": 0,
         "app": 0,
         "devops": 0,
-        "gotomarket": 1,
+        "gotomarket": 2,
         "other": 0
     },
     {
@@ -115,8 +153,8 @@
         "description": "",
         "category": "enterprise",
         "acquired": "OpenText",
-        "data": 1,
-        "app": 1,
+        "data": 2,
+        "app": 2,
         "devops": 0,
         "gotomarket": 0,
         "other": 0
@@ -130,7 +168,7 @@
         "description": "",
         "category": "enterprise",
         "acquired": "American Express",
-        "data": 1,
+        "data": 2,
         "app": 0,
         "devops": 0,
         "gotomarket": 0,
@@ -145,11 +183,11 @@
         "description": "",
         "category": "entrepreneurial",
         "acquired": "",
-        "data": 1,
-        "app": 1,
-        "devops": 1,
-        "gotomarket": 1,
-        "other": 1
+        "data": 2,
+        "app": 2,
+        "devops": 2,
+        "gotomarket": 2,
+        "other": 2
     },
     {
         "company": "Subspace",
@@ -160,7 +198,7 @@
         "description": "",
         "category": "entrepreneurial",
         "acquired": "",
-        "data": 1,
+        "data": 2,
         "app": 0,
         "devops": 1,
         "gotomarket": 0,

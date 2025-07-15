@@ -7,6 +7,9 @@ const light = {
     primary: '#222',
     secondary: '#666',
     background: '#eee',
+    arch0: '#a8d1ff',  // Light blue
+    arch1: '#b8e0ff',  // Very light blue (lighter than arch0)
+    arch2: '#0055cc',  // Deep blue
   },
   // functions, external imports, etc.
   gap: (v: number) => v * 8,
@@ -17,6 +20,9 @@ const dark = {
     primary: '#eee',
     secondary: '#777',
     background: '#222',
+    arch0: '#2c4c6e',  // Dark blue
+    arch1: '#3a5980',  // Medium blue for dark mode (lighter)
+    arch2: '#70b5ff',  // Bright blue for dark mode
   },
   gap: (v: number) => v * 8,
 };

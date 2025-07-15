@@ -1,9 +1,10 @@
-import { Check } from 'lucide-react';
+import { Check, Database, Server, Code, Rocket } from 'lucide-react';
 import { useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import data from "../../data/brad.json";
 import { Text } from "../ui/Text";
+import { ArchitectedColumn } from "./ArchitectedColumn";
 
 // Calculate height based on date range
 const calculateDateHeight = (startDate: string, endDate: string): number => {
@@ -87,12 +88,60 @@ export function Experiences({ onSelectExperience }: ExperiencesProps) {
         <View style={styles.container}>
             {/* Legend */}
             <View style={styles.legendContainer}>
+                {/* Category legend */}
                 {Object.values(categories).map((item) => (
                     <View key={item.label} style={styles.legendItem}>
                         <View style={[styles.legendColor, { backgroundColor: item.color }]} />
                         <Text style={styles.legendText}>{item.label}</Text>
                     </View>
                 ))}
+                
+                {/* Divider */}
+                <View style={styles.legendDivider} />
+                
+                {/* Architected legend */}
+                <View style={styles.architectedLegend}>
+                    <View style={styles.legendRow}>
+                        <View style={styles.legendIconContainer}>
+                            <View style={styles.legendIcon}>
+                                <Database size={14} color={theme.colors.primary} />
+                            </View>
+                            <Text style={styles.legendText}>Data</Text>
+                        </View>
+                        
+                        <View style={styles.legendIconContainer}>
+                            <View style={styles.legendIcon}>
+                                <Code size={14} color={theme.colors.primary} />
+                            </View>
+                            <Text style={styles.legendText}>App</Text>
+                        </View>
+                        
+                        <View style={styles.legendIconContainer}>
+                            <View style={styles.legendIcon}>
+                                <Server size={14} color={theme.colors.primary} />
+                            </View>
+                            <Text style={styles.legendText}>DevOps</Text>
+                        </View>
+                        
+                        <View style={styles.legendIconContainer}>
+                            <View style={styles.legendIcon}>
+                                <Rocket size={14} color={theme.colors.primary} />
+                            </View>
+                            <Text style={styles.legendText}>GTM</Text>
+                        </View>
+                    </View>
+                    
+                    <View style={styles.levelLegend}>
+                        <View style={styles.levelItem}>
+                            <View style={[styles.levelIndicator, { backgroundColor: theme.colors.arch1 }]} />
+                            <Text style={styles.legendText}>Contributor</Text>
+                        </View>
+                        <View style={styles.levelItem}>
+                            <View style={[styles.levelIndicator, { backgroundColor: theme.colors.arch2, borderWidth: 1, borderColor: theme.colors.primary }]} />
+                            <Text style={styles.legendText}>Lead</Text>
+                        </View>
+                    </View>
+                </View>
             </View>
             <View style={styles.listContainer}>
                 {/* Header */}
@@ -102,6 +151,9 @@ export function Experiences({ onSelectExperience }: ExperiencesProps) {
                     </View>
                     <View style={styles.companyColumn}>
                         <Text style={styles.header}>Company</Text>
+                    </View>
+                    <View style={styles.architectedColumn}>
+                        <Text style={styles.header}>Architected</Text>
                     </View>
                     <View style={styles.acquiredColumn}>
                         <Text style={styles.header}>Acquired By</Text>
@@ -139,6 +191,12 @@ export function Experiences({ onSelectExperience }: ExperiencesProps) {
                                         <Text style={selectedExperience && selectedExperience.company === item.company ? {
                                             color: theme.colors.background
                                         } : null}>{item.company}</Text>
+                                    </View>
+                                    <View style={styles.architectedColumn}>
+                                        <ArchitectedColumn 
+                                            experience={item} 
+                                            isSelected={!!(selectedExperience && selectedExperience.company === item.company)}
+                                        />
                                     </View>
                                     <View style={styles.acquiredColumn}>
                                         <Text style={selectedExperience && selectedExperience.company === item.company ? {
@@ -241,14 +299,19 @@ const styles = StyleSheet.create((theme) => ({
         position: 'relative',
     },
     companyColumn: {
-        width: '42.5%',
+        width: '30%',
         justifyContent: 'center',
         paddingHorizontal: 8,
     },
     acquiredColumn: {
-        width: '42.5%',
+        width: '30%',
         justifyContent: 'center',
         paddingHorizontal: 8,
+    },
+    architectedColumn: {
+        width: '25%',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     flatList: {
         flex: 1,
@@ -257,6 +320,8 @@ const styles = StyleSheet.create((theme) => ({
         flexDirection: 'row',
         marginBottom: 10,
         paddingHorizontal: 10,
+        flexWrap: 'wrap',
+        alignItems: 'center',
     },
     legendItem: {
         flexDirection: 'row',
@@ -270,5 +335,48 @@ const styles = StyleSheet.create((theme) => ({
     },
     legendText: {
         fontSize: 12,
+    },
+    legendDivider: {
+        height: 20,
+        width: 1,
+        backgroundColor: theme.colors.secondary,
+        marginHorizontal: 10,
+    },
+    architectedLegend: {
+        flexDirection: 'column',
+        marginLeft: 10,
+    },
+    legendTitle: {
+        fontSize: 12,
+        fontWeight: 'bold',
+        marginBottom: 4,
+    },
+    legendRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginBottom: 4,
+    },
+    legendIconContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginRight: 12,
+    },
+    legendIcon: {
+        marginRight: 5,
+    },
+    levelLegend: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    levelItem: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginRight: 12,
+    },
+    levelIndicator: {
+        width: 15,
+        height: 15,
+        borderRadius: 7.5,
+        marginRight: 5,
     },
 }));

@@ -8,8 +8,7 @@ export function Name() {
 
 const styles = StyleSheet.create((theme) => ({
   text: {
-    fontSize: 48,
+    fontSize: 36,
     fontWeight: "bold",
-    paddingBottom: 30,
   },
 }));
