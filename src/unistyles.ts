@@ -26,9 +26,20 @@ export const appThemes = {
   dark,
 };
 
+export const breakPointsConfig = {
+  mobile: 0,
+  tablet: 768,
+  desktop: 992,
+};
+
 type AppThemes = typeof appThemes;
 
 declare module 'react-native-unistyles' {
+  export interface UnistylesBreakpoints {
+    mobile: number;
+    tablet: number;
+    desktop: number;
+  }
   export interface UnistylesThemes extends AppThemes {}
 }
 
@@ -37,4 +48,5 @@ StyleSheet.configure({
     initialTheme: system,
   },
   themes: appThemes,
+  breakpoints: breakPointsConfig,
 });
