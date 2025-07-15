@@ -1,6 +1,8 @@
-import { SafeAreaView, StatusBar, Text, View } from "react-native";
+import { StatusBar, Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { ThemeChooser } from "../components/ThemeChooser";
+import { Name } from "../components/Name";
+import { Experiences } from "../components/Experiences";
 
 export function App() {
   const { rt } = useUnistyles();
@@ -14,7 +16,8 @@ export function App() {
         <ThemeChooser />
       </View>
       <View style={styles.content}>
-        <Text style={styles.text}>hello react-native-web</Text>
+        <Name />
+        <Experiences />
       </View>
     </View>
   );
@@ -41,10 +44,5 @@ const styles = StyleSheet.create((theme) => ({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-  },
-  text: {
-    color: theme.colors.primary,
-    fontSize: 24,
-    fontWeight: "bold",
   },
 }));

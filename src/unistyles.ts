@@ -5,8 +5,8 @@ const system = UnistylesRuntime.colorScheme === 'dark' ? 'dark' : 'light';
 const light = {
   colors: {
     primary: '#222',
-    secondary: '#555',
-    background: '#ddd',
+    secondary: '#666',
+    background: '#eee',
   },
   // functions, external imports, etc.
   gap: (v: number) => v * 8,
@@ -14,8 +14,8 @@ const light = {
 
 const dark = {
   colors: {
-    primary: '#ddd',
-    secondary: '#999',
+    primary: '#eee',
+    secondary: '#777',
     background: '#222',
   },
   gap: (v: number) => v * 8,
