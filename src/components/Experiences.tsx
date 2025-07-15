@@ -1,4 +1,4 @@
-import { Check, Database, Server, Code, Rocket } from 'lucide-react';
+import { Code, Database, Rocket, Server } from 'lucide-react';
 import { useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
@@ -89,18 +89,17 @@ export function Experiences({ onSelectExperience }: ExperiencesProps) {
             {/* Legend */}
             <View style={styles.legendContainer}>
                 {/* Category legend */}
-                {Object.values(categories).map((item) => (
-                    <View key={item.label} style={styles.legendItem}>
-                        <View style={[styles.legendColor, { backgroundColor: item.color }]} />
-                        <Text style={styles.legendText}>{item.label}</Text>
-                    </View>
-                ))}
-                
-                {/* Divider */}
-                <View style={styles.legendDivider} />
+                <View style={styles.legendSection}>
+                    {Object.values(categories).map((item) => (
+                        <View key={item.label} style={styles.legendItem}>
+                            <View style={[styles.legendColor, { backgroundColor: item.color }]} />
+                            <Text style={styles.legendText}>{item.label}</Text>
+                        </View>
+                    ))}
+                </View>
                 
                 {/* Architected legend */}
-                <View style={styles.architectedLegend}>
+                <View style={[styles.legendSection, styles.architectedLegend]}>
                     <View style={styles.legendRow}>
                         <View style={styles.legendIconContainer}>
                             <View style={styles.legendIcon}>
@@ -319,9 +318,15 @@ const styles = StyleSheet.create((theme) => ({
     legendContainer: {
         flexDirection: 'row',
         marginBottom: 10,
+        justifyContent: 'space-between',
         paddingHorizontal: 10,
-        flexWrap: 'wrap',
-        alignItems: 'center',
+        // flexWrap: 'wrap',
+        // alignItems: 'flex-start',
+    },
+    legendSection: {
+        flex: 1,
+        // minWidth: '50%',
+        flexDirection: 'column'
     },
     legendItem: {
         flexDirection: 'row',
@@ -336,15 +341,9 @@ const styles = StyleSheet.create((theme) => ({
     legendText: {
         fontSize: 12,
     },
-    legendDivider: {
-        height: 20,
-        width: 1,
-        backgroundColor: theme.colors.secondary,
-        marginHorizontal: 10,
-    },
     architectedLegend: {
         flexDirection: 'column',
-        marginLeft: 10,
+        alignItems: 'flex-end',
     },
     legendTitle: {
         fontSize: 12,

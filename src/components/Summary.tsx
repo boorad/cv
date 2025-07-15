@@ -176,7 +176,7 @@ const styles = StyleSheet.create((theme) => ({
     flexWrap: 'wrap',
   },
   skillItem: {
-    backgroundColor: theme.colors.secondary,
+    backgroundColor: theme.colors.arch2,
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 20,
@@ -184,7 +184,7 @@ const styles = StyleSheet.create((theme) => ({
     marginBottom: 10,
   },
   skillText: {
-    color: theme.colors.primary,
+    color: theme.colors.background,
   },
   educationItem: {
     marginBottom: 15,

@@ -1,13 +1,13 @@
-import { StatusBar, Text, View, Dimensions, useWindowDimensions, Pressable } from "react-native";
-import { StyleSheet, useUnistyles } from "react-native-unistyles";
-import { ThemeChooser } from "../components/ThemeChooser";
-import { Name } from "../components/Name";
-import { ExperiencesContainer } from "../components/ExperiencesContainer";
-import { Summary } from "../components/Summary";
 import { useState } from "react";
+import { Pressable, StatusBar, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
+import { ExperiencesContainer } from "../components/ExperiencesContainer";
+import { Name } from "../components/Name";
+import { Summary } from "../components/Summary";
+import { ThemeChooser } from "../components/ThemeChooser";
 
 export function App() {
-  const { rt, theme } = useUnistyles();
+  const { rt } = useUnistyles();
   const { width } = useWindowDimensions();
   const [activeTab, setActiveTab] = useState<'summary' | 'experiences'>('summary');
   
@@ -100,7 +100,7 @@ const styles = StyleSheet.create((theme) => ({
     fontWeight: '500',
   },
   activeTabText: {
-    color: theme.colors.secondary,
+    color: theme.colors.background,
   },
   tabContent: {
     flex: 1,

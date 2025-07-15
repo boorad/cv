@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { StyleSheet } from "react-native-unistyles";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { Experiences } from "./Experiences";
 import { Details } from "./Details";
 import type { Experience } from "./Experiences";
@@ -11,13 +11,14 @@ interface ExperiencesContainerProps {
 
 export function ExperiencesContainer({ isMobile }: ExperiencesContainerProps) {
   const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
+  const { theme } = useUnistyles();
 
   return (
-    <View style={[styles.container, { flexDirection: isMobile ? 'column' : 'row' }]}>
-      <View style={[styles.experiences, isMobile && { width: '100%', height: '50%' }]}>
+    <View style={[styles.container, { flexDirection: isMobile ? 'column' : 'row', backgroundColor: theme.colors.background }]}>
+      <View style={[styles.experiences, isMobile && { width: '100%', height: '50%', backgroundColor: theme.colors.background }]}>
         <Experiences onSelectExperience={setSelectedExperience} />
       </View>
-      <View style={[styles.experienceSide, isMobile && { width: '100%', height: '50%' }]}>
+      <View style={[styles.experienceSide, isMobile && { width: '100%', height: '50%', backgroundColor: theme.colors.background }]}>
         <Details experience={selectedExperience} />
       </View>
     </View>
