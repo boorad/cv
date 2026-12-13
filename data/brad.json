@@ -6,8 +6,9 @@
     "This led to my first solo startup, offering hosted business intelligence to restaurant chains, instead of just the pricing analytics from RMS. Application service provider Mirus acquired the company in 2001 and I headed up technology for them.  They are still one of the largest vendors in the foodservice industry today.",
     "Upon reading the Google papers for Bigtable, File System, and MapReduce, I joined the Hadoop community with open source patches to Hadoop and HBase.  I continued early-stage ventures with Cloudant, Verdeeco,, and Heartbyte.  I then joined MapR as a sales engineer.  This was so I could experiment with go-to-market strategies for the future.  I also used these new data systems to revamp data platforms at Liaison, Kabbage, and AirSage.",
     "My focus shifted to application and presentation layers.  At AirSage I joined as COO, and the team added a beautiful visualization layer on the otherwise bland data output via files.  Location data was brought to life with the new product.  I was also creating mobile applications as hobbies, including Spicy Golf, a mobile app that tracks complex golf points games.",
-    "More recently, I have continued using all facets of technology: data, applications, devops, and go-to-market strategies. After global network telemetry data work at Subspace, massive scale market data work at Jump Trading and devops work at Fragile, I have been consulting for Margelo and Garden Computing, helping them and their customers build performant mobile applications in React Native.",
-    "I served on the Board of Directors for OnKoL, offering a medical device hub that allows seniors to age in-home via device and provider connectivity.  I am excited to see what Electronic Caregiver does with the acquisition in the near future."
+    "More recently, I have continued using all facets of technology: data, applications, devops, and go-to-market strategies. After global network telemetry data work at Subspace, massive scale market data work at Jump Trading and devops work at Fragile, I consulted for Margelo and Garden Computing, helping them and their customers build performant mobile applications in React Native.",
+    "Now I am all-in on AI.  As CTO of EnforceAuth, I used AI-assisted development with a small team to build an authorization control plane for AI agents, non-human identities, and LLM pipelines, with Walmart, Farmers Insurance, and Morgan Stanley as early proof-of-concept users.  Today I am Co-Founder & CEO of AgentSCM, helping people and agents code together with fewer collisions and merge conflicts.",
+    "I served on the Board of Directors for OnKöl from 2013 to 2021, offering a medical device hub that allows seniors to age in-home via device and provider connectivity.  I am excited to see what Electronic Caregiver does with the acquisition in the near future."
   ],
   "skills": [
     { "name": "Technology Architecture", "level": 5 },
@@ -55,7 +56,7 @@
       },
       {
         "company": "Sankaty Group",
-        "position": "Founder",
+        "position": "Founder & President",
         "start_date": "1998-07-01",
         "end_date": "2001-04-01",
         "summary": "Hosted business intelligence platform for restaurant chains",
@@ -99,6 +100,21 @@
         "other": 0
     },
     {
+        "company": "Ericsson",
+        "position": "Contractor",
+        "start_date": "2010-09-01",
+        "end_date": "2011-05-01",
+        "summary": "Next-generation video-on-demand platform for Ericsson TV",
+        "description": "Developed Ericsson TV's next-generation Video On Demand platform, slated to generate hundreds of millions in sales and serve tens of millions of households and devices. The project was a rewrite of a legacy Java system, consisting mainly of highly scalable, fault-tolerant Erlang components along a flexible, low latency message queue. Presented the work at Erlang Factory 2011.",
+        "category": "enterprise",
+        "acquired": "",
+        "data": 0,
+        "app": 2,
+        "devops": 1,
+        "gotomarket": 0,
+        "other": 0
+    },
+    {
         "company": "Verdeeco",
         "position": "Founder & Chief Architect",
         "start_date": "2010-12-01",
@@ -111,6 +127,21 @@
         "app": 2,
         "devops": 2,
         "gotomarket": 2,
+        "other": 0
+    },
+    {
+        "company": "Scaling Data",
+        "position": "Partner",
+        "start_date": "2011-07-01",
+        "end_date": "2012-06-01",
+        "summary": "Big data consulting and integration",
+        "description": "Scaling Data were experts in the emerging big data field. We rapidly integrated big data solutions into existing data architectures, creating the framework for deriving insight, mapping trends, and exploring data for an entire enterprise. Data assessments, cluster setup and operation, algorithm transfer, training, and end-user visualization tools were among the services we provided.",
+        "category": "entrepreneurial",
+        "acquired": "",
+        "data": 2,
+        "app": 0,
+        "devops": 1,
+        "gotomarket": 1,
         "other": 0
     },
     {
@@ -179,7 +210,7 @@
         "start_date": "2018-08-01",
         "end_date": "2020-02-01",
         "summary": "Geospatial location analytics provider",
-        "description": "AirSage provides geospatial location analytics to Tourism, Commercial Real Estate, Out-of-Home Marketing, and Transportation verticals. We aggregate trillions of GPS sightings across 200 million mobile devices per month, surfacing unique footfall, visitation, duration, and trip-purpose insights for our customers. I led the services to product transformation of the company, launching customer portal and visualization products that enabled realtime self-service by customers. Our newly-installed team has achieved revenue growth of 40% year over year attributed to the product launches, digital marketing, and sales reorientation.",
+        "description": "AirSage provides geospatial location analytics to Tourism, Commercial Real Estate, Out-of-Home Marketing, and Transportation verticals. We aggregate trillions of GPS sightings across 200 million mobile devices per month, surfacing unique footfall, visitation, duration, and trip-purpose insights for our customers, with analytics running on Databricks. I led the services to product transformation of the company, launching customer portal and visualization products that enabled realtime self-service by customers. Our newly-installed team has achieved revenue growth of 40% year over year attributed to the product launches, digital marketing, and sales reorientation.",
         "category": "entrepreneurial",
         "acquired": "",
         "data": 2,
@@ -194,7 +225,7 @@
         "start_date": "2020-06-01",
         "end_date": "2022-05-01",
         "summary": "Global networking infrastructure for real-time applications",
-        "description": "Subspace built deep tech in global networking (Layer0 (DWDM) to Layer7). Run by top former Execs from Riot Games, SpaceX, Google, Facebook, and leading Telecom companies. The biggest multiplayer games in the world use Subspace to create the most competitive and engaging online experience possible. A software-defined-network across all public transit, using realtime network telemetry to intelligently route packets around traffic jams.",
+        "description": "Subspace built deep tech in global networking (Layer0 (DWDM) to Layer7). Run by top former Execs from Riot Games, SpaceX, Google, Facebook, and leading Telecom companies. The biggest multiplayer games in the world use Subspace to create the most competitive and engaging online experience possible. A software-defined-network across all public transit, using realtime network telemetry to intelligently route packets around traffic jams. Built the telemetry pipelines with Snowflake as the analytics warehouse; promoted to Head of Data in August 2021.",
         "category": "entrepreneurial",
         "acquired": "",
         "data": 2,
@@ -250,11 +281,26 @@
     },
     {
         "company": "Margelo",
-        "position": "Contractor",
+        "position": "Software Engineer (Contract)",
         "start_date": "2024-11-01",
-        "end_date": "",
+        "end_date": "2025-09-01",
         "summary": "React Native consulting and development",
         "description": "Contract software engineering work focused on React Native development and consulting services.",
+        "category": "entrepreneurial",
+        "acquired": "Callstack",
+        "data": 0,
+        "app": 2,
+        "devops": 0,
+        "gotomarket": 0,
+        "other": 0
+    },
+    {
+        "company": "Garden Computing",
+        "position": "Software Engineer (Contract)",
+        "start_date": "2024-11-01",
+        "end_date": "2025-09-01",
+        "summary": "Toolkit for building backendless applications",
+        "description": "Jazz is a toolkit for building backendless apps, focusing on CRDTs, sync engines, and other technologies that enable modern offline-first applications.",
         "category": "entrepreneurial",
         "acquired": "",
         "data": 0,
@@ -264,18 +310,33 @@
         "other": 0
     },
     {
-        "company": "Garden Computing",
-        "position": "Contractor",
-        "start_date": "2024-11-01",
-        "end_date": "",
-        "summary": "Toolkit for building backendless applications",
-        "description": "Jazz is a toolkit for building backendless apps, focusing on CRDTs, sync engines, and other technologies that enable modern offline-first applications.",
+        "company": "EnforceAuth",
+        "position": "CTO",
+        "start_date": "2025-09-01",
+        "end_date": "2026-06-01",
+        "summary": "Authorization control plane for AI agents, NHIs and LLM pipelines",
+        "description": "Led technology for an AI-era authorization control plane providing runtime authorization for AI agents, non-human identities (NHIs), and LLM pipelines, alongside traditional enterprise applications and services, with centralized policy definition, enforcement, and audit. Built the platform with a small, AI-native engineering team, using AI-assisted development to deliver enterprise-grade capability at a fraction of typical headcount. Secured early proof-of-concept engagements with Walmart, Farmers Insurance, and Morgan Stanley.",
         "category": "entrepreneurial",
         "acquired": "",
         "data": 0,
         "app": 2,
-        "devops": 0,
-        "gotomarket": 0,
+        "devops": 1,
+        "gotomarket": 1,
+        "other": 0
+    },
+    {
+        "company": "AgentSCM",
+        "position": "Co-Founder & CEO",
+        "start_date": "2026-09-01",
+        "end_date": "",
+        "summary": "Coordination for people and AI coding agents",
+        "description": "Allow people and agents to code more effectively with fewer collisions and merge conflicts, saving tokens, compute, and time.",
+        "category": "entrepreneurial",
+        "acquired": "",
+        "data": 0,
+        "app": 2,
+        "devops": 2,
+        "gotomarket": 2,
         "other": 0
     }
   ]
