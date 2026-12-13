@@ -11,7 +11,28 @@ const areas = [
 const filters = ["All roles", "Entrepreneurial", "Enterprise", "Acquired"] as const;
 const month = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-function RoleRow({ job }: { job: Role }) {
+function monthIndex(date: Date) {
+  return date.getUTCFullYear() * 12 + date.getUTCMonth();
+}
+
+function durationLabel(months: number) {
+  if (months < 1) return "< 1 mo";
+  const years = Math.floor(months / 12);
+  const remainder = months % 12;
+  return [
+    years && `${years} ${years === 1 ? "yr" : "yrs"}`,
+    remainder && `${remainder} ${remainder === 1 ? "mo" : "mos"}`,
+  ].filter(Boolean).join(" ");
+}
+
+interface RowProps {
+  job: Role;
+  months: number;
+  scale: number;
+  offset: number;
+}
+
+function RoleRow({ job, months, scale, offset }: RowProps) {
   const responsibilities = (level: number) =>
     areas.filter(([key]) => job[key] === level).map(([, name]) => name).join(", ");
 
@@ -24,6 +45,7 @@ function RoleRow({ job }: { job: Role }) {
           {job.end_date
             ? <time dateTime={job.end_date}>{month.format(Date.parse(job.end_date))}</time>
             : <b>Present</b>}
+          <span className="tenure">{durationLabel(months)}</span>
         </span>
         <span className="employer">
           <strong>{job.company}</strong>
@@ -43,6 +65,12 @@ function RoleRow({ job }: { job: Role }) {
           })}
         </span>
         <Plus size={20} aria-hidden="true" />
+        <span className={job.end_date ? "tenure-track" : "tenure-track ongoing"} aria-hidden="true">
+          <span style={{
+            marginLeft: `min(${100 * offset / scale}%, 100% - 3px)`,
+            width: `${100 * months / scale}%`,
+          }} />
+        </span>
       </summary>
       <div className="job-copy">
         <h2>{job.summary}</h2>
@@ -58,7 +86,21 @@ function RoleRow({ job }: { job: Role }) {
 
 export function Experiences() {
   const [filter, setFilter] = useState<typeof filters[number]>("All roles");
-  const visible = roles.filter(job => filter === "All roles" ||
+  const now = monthIndex(new Date());
+  const timeline = roles.map(job => {
+    const start = monthIndex(new Date(job.start_date));
+    const end = job.end_date ? monthIndex(new Date(job.end_date)) : now;
+    return { job, start, months: end - start };
+  });
+  // Keep the timeline fixed when a filter hides the earliest role.
+  const first = Math.min(...timeline.map(entry => entry.start));
+  const span = Math.max(1, now - first);
+  const decades = [];
+  for (let year = Math.ceil(first / 120) * 10; year * 12 < now; year += 10) {
+    const position = 100 * (year * 12 - first) / span;
+    if (position > 12 && position < 88) decades.push({ year, position });
+  }
+  const visible = timeline.filter(({ job }) => filter === "All roles" ||
     (filter === "Acquired" ? job.acquired : job.category === filter.toLowerCase()));
 
   return (
@@ -75,16 +117,27 @@ export function Experiences() {
           </div>
           <span role="status">{visible.length} {visible.length === 1 ? "role" : "roles"}</span>
         </div>
-        <div className="job-grid column-head" aria-hidden="true">
-          <span>Dates</span><span>Company &amp; role</span><span>Company type</span>
-          <div>
-            <div className="legend"><i className="lead" />Lead<i className="contributor" />Contributor</div>
-            <div className="matrix">
-              {areas.map(([key, name]) => <span key={key}>{key === "gotomarket" ? "GTM" : name}</span>)}
+        <div className="history-head">
+          <div className="job-grid column-head" aria-hidden="true">
+            <span>Dates</span><span>Company &amp; role</span><span>Company type</span>
+            <div>
+              <div className="legend"><i className="lead" />Lead<i className="contributor" />Contributor</div>
+              <div className="matrix">
+                {areas.map(([key, name]) => <span key={key}>{key === "gotomarket" ? "GTM" : name}</span>)}
+              </div>
             </div>
           </div>
+          <div className="career-axis">
+            <span>{Math.floor(first / 12)}</span>
+            {decades.map(({ year, position }) => (
+              <span className="decade" key={year} style={{ left: `${position}%` }}>{year}</span>
+            ))}
+            <span>Now</span>
+          </div>
         </div>
-        {visible.map(job => <RoleRow job={job} key={job.company} />)}
+        {visible.map(({ job, months, start }) => (
+          <RoleRow key={job.company} job={job} months={months} scale={span} offset={start - first} />
+        ))}
       </div>
     </main>
   );
