@@ -1,247 +1,90 @@
-import { ScrollView, View, Linking, Pressable } from "react-native";
-import { StyleSheet, useUnistyles } from "react-native-unistyles";
-import { Text } from "../ui/Text";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import data from "../../data/brad.json";
-import { Github, Linkedin, Twitter } from "lucide-react";
 
-// Define types for the data structure
-interface Education {
-  institution: string;
-  degree: string;
-  year: string;
-}
+const recent = data.experiences
+  .filter(job => job.start_date >= "2017-01-01")
+  .sort((a, b) => b.start_date.localeCompare(a.start_date));
 
-interface Skill {
-  name: string;
-  level: number;
-}
+function RecentRoles() {
+  const start = Date.UTC(2017, 0);
+  const now = Date.now();
+  const end = Math.max(now, ...recent.map(job => Date.parse(job.start_date)));
+  const offset = (date: number) => (date - start) / (end - start) * 100;
+  const month = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-interface OpenSourceProject {
-  name: string;
-  description: string;
-  role: string;
-}
-
-interface Link {
-  name: string;
-  link: string;
-}
-
-interface DataStructure {
-  name: string;
-  experiences: Array<any>;
-  summary: string[] | string;
-  skills: Skill[];
-  education: Education[];
-  open_source: OpenSourceProject[];
-  links: Link[];
-  interests: string[];
-}
-
-export function Summary() {
-  const { theme } = useUnistyles();
-  
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>Professional Summary</Text>
-      <View style={styles.summaryContainer}>
-        {Array.isArray(data.summary) ? (
-          data.summary.map((paragraph, index) => (
-            // Only render non-empty paragraphs
-            paragraph.trim() && (
-              <Text key={index} style={[styles.summary, index > 0 && styles.paragraphSpacing]}>
-                {paragraph}
-              </Text>
-            )
-          ))
-        ) : (
-          <Text style={styles.summary}>{data.summary || "Professional summary will appear here."}</Text>
-        )}
-      </View>
-      
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Skills</Text>
-        <View style={styles.skillsContainer}>
-          {data.skills && data.skills.map((skill, index) => (
-            <View key={index} style={styles.skillItem}>
-              <Text style={styles.skillText}>{skill.name}</Text>
-            </View>
-          ))}
-        </View>
-      </View>
-      
-      {/* Open Source Projects section */}
-      {data.open_source && data.open_source.length > 0 && (
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Open Source Projects</Text>
-          <View style={styles.listContainer}>
-            {data.open_source.map((project, index) => (
-              <View key={index} style={styles.projectItem}>
-                <Text style={styles.projectName}>{project.name}</Text>
-                <Text style={styles.projectRole}>{project.role}</Text>
-                {project.description && (
-                  <Text style={styles.projectDescription}>{project.description}</Text>
-                )}
-              </View>
-            ))}
-          </View>
-        </View>
-      )}
-      
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Education</Text>
-        {data.education && data.education.map((edu, index) => (
-          <View key={index} style={styles.educationItem}>
-            <Text style={styles.educationTitle}>{edu.institution || "Institution"}</Text>
-            <Text style={styles.educationDegree}>{edu.degree || "Degree"}</Text>
-            <Text style={styles.educationYear}>{edu.year || "Year"}</Text>
-          </View>
-        ))}
-      </View>
-      
-      {/* Links section */}
-      {data.links && data.links.length > 0 && (
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Links</Text>
-          <View style={styles.linksContainer}>
-            {data.links.map((link, index) => {
-              // Determine which icon to show based on link name
-              let LinkIcon = Github;
-              if (link.name.toLowerCase() === 'linkedin') LinkIcon = Linkedin;
-              if (link.name.toLowerCase() === 'x') LinkIcon = Twitter;
-              
-              return (
-                <Pressable 
-                  key={index} 
-                  style={styles.linkItem}
-                  onPress={() => Linking.openURL(link.link)}
-                >
-                  <LinkIcon size={20} color={theme.colors.secondary} />
-                  <Text style={styles.linkText}>{link.name}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-      )}
-      
-      {/* Interests section */}
-      {data.interests && data.interests.length > 0 && (
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Interests</Text>
-          <View style={styles.listContainer}>
-            {data.interests.map((interest, index) => (
-              <Text key={index} style={styles.listItem}>{interest}</Text>
-            ))}
-          </View>
-        </View>
-      )}
-    </ScrollView>
+    <figure>
+      <figcaption>Roles since 2017</figcaption>
+      {recent.map(job => {
+        const left = offset(Date.parse(job.start_date));
+        const right = offset(job.end_date ? Date.parse(job.end_date) : end);
+        const dates = month.format(Date.parse(job.start_date)) + " – " +
+          (job.end_date ? month.format(Date.parse(job.end_date)) : "Present");
+        return (
+          <div className="role" key={job.company} title={job.position + ", " + dates}>
+            {job.company}
+            <span className="track" role="img" aria-label={dates}>
+              <span className={job.end_date ? "past" : "current"}
+                style={{ left: left + "%", width: (right - left) + "%" }} />
+            </span>
+          </div>
+        );
+      })}
+      <div className="role" aria-hidden="true">
+        <div className="axis">
+          <span>2017</span><span>{new Date((start + end) / 2).getUTCFullYear()}</span><span>Now</span>
+        </div>
+      </div>
+    </figure>
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
-  container: {
-    flex: 1,
-    width: '100%',
-    padding: 20,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-  },
-  summary: {
-    fontSize: 16,
-    marginBottom: 10,
-    lineHeight: 24,
-  },
-  paragraphSpacing: {
-    marginTop: 10,
-  },
-  summaryContainer: {
-    marginBottom: 20,
-  },
-  section: {
-    marginBottom: 30,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 15,
-    color: theme.colors.primary,
-  },
-  skillsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-  },
-  skillItem: {
-    backgroundColor: theme.colors.arch2,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 20,
-    marginRight: 10,
-    marginBottom: 10,
-  },
-  skillText: {
-    color: theme.colors.background,
-  },
-  educationItem: {
-    marginBottom: 15,
-  },
-  educationTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  educationDegree: {
-    fontSize: 16,
-    marginTop: 5,
-  },
-  educationYear: {
-    fontSize: 14,
-    color: theme.colors.secondary,
-    marginTop: 5,
-  },
-  listContainer: {
-    marginTop: 5,
-  },
-  listItem: {
-    fontSize: 16,
-    marginBottom: 5,
-  },
-  projectItem: {
-    marginBottom: 15,
-  },
-  projectName: {
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  projectDescription: {
-    fontSize: 14,
-    marginTop: 2,
-  },
-  projectRole: {
-    fontSize: 14,
-    color: theme.colors.secondary,
-    marginTop: 2,
-  },
-  linksContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginTop: 10,
-    gap: 15,
-  },
-  linkItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: theme.colors.arch0,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-  },
-  linkText: {
-    marginLeft: 8,
-    fontSize: 14,
-    color: theme.colors.primary,
-  },
-}));
+export function Summary({ showExperience }: { showExperience: () => void }) {
+  return (
+    <main className="profile">
+      <div className="spread intro">
+        <div>
+          <h1>Software and data <em>graybeard.</em></h1>
+          <p>{data.summary}</p>
+          <p>Today I’m co-founder and CEO of <strong>AgentSCM</strong>. We help people and AI agents work on the same code with fewer merge conflicts.</p>
+          <div className="social">
+            {data.links.map(({ name, link }) => (
+              <a key={link} href={link}>{name === "Github" ? "GitHub" : name}<ArrowUpRight size={15} /></a>
+            ))}
+          </div>
+        </div>
+        <RecentRoles />
+      </div>
+      <div className="spread background">
+        <div>
+          <h2>Career highlights</h2>
+          {data.chapters.map(chapter => (
+            <details key={chapter.title}>
+              <summary>{chapter.title}<Plus size={19} /></summary>
+              {chapter.paragraphs.map(text => <p key={text}>{text}</p>)}
+            </details>
+          ))}
+          <button className="full" onClick={showExperience}>View all {data.experiences.length} roles <ArrowRight size={18} /></button>
+        </div>
+        <aside>
+          <h2>Skills</h2>
+          <ul>{data.skills.map(skill => <li key={skill.name}>{skill.name}</li>)}</ul>
+          <h2>Education</h2>
+          {data.education.map(edu => (
+            <p key={edu.institution}><strong>{edu.institution}</strong><br />{edu.degree}, {edu.year}</p>
+          ))}
+          {data.interests.length > 0 && <><h2>Interests</h2><p>{data.interests.join(", ")}</p></>}
+        </aside>
+      </div>
+      <section>
+        <h2>Open source</h2>
+        {data.open_source.map(project => (
+          <div className="project" key={project.name}>
+            <h3>{project.name}<small>{project.role}</small></h3>
+            <p>{project.description}</p>
+          </div>
+        ))}
+      </section>
+    </main>
+  );
+}

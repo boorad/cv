@@ -1,14 +1,44 @@
 {
   "name": "Brad Anderson",
-  "summary": [
-    "Software and data graybeard with over 30 years making technology teams, products and services.  Still hands-on-keyboard.",
-    "I started out at RMS as employee #1.  With restaurant chain raw data, I layered data warehousing best practices to make menu item pricing adjustments based on demand, not food cost.  This maximized profits for the restaurant chains and the firm was wildly successful.  It still operates today.",
-    "This led to my first solo startup, offering hosted business intelligence to restaurant chains, instead of just the pricing analytics from RMS. Application service provider Mirus acquired the company in 2001 and I headed up technology for them.  They are still one of the largest vendors in the foodservice industry today.",
-    "Upon reading the Google papers for Bigtable, File System, and MapReduce, I joined the Hadoop community with open source patches to Hadoop and HBase.  I continued early-stage ventures with Cloudant, Verdeeco,, and Heartbyte.  I then joined MapR as a sales engineer.  This was so I could experiment with go-to-market strategies for the future.  I also used these new data systems to revamp data platforms at Liaison, Kabbage, and AirSage.",
-    "My focus shifted to application and presentation layers.  At AirSage I joined as COO, and the team added a beautiful visualization layer on the otherwise bland data output via files.  Location data was brought to life with the new product.  I was also creating mobile applications as hobbies, including Spicy Golf, a mobile app that tracks complex golf points games.",
-    "More recently, I have continued using all facets of technology: data, applications, devops, and go-to-market strategies. After global network telemetry data work at Subspace, massive scale market data work at Jump Trading and devops work at Fragile, I consulted for Margelo and Garden Computing, helping them and their customers build performant mobile applications in React Native.",
-    "Now I am all-in on AI.  As CTO of EnforceAuth, I used AI-assisted development with a small team to build an authorization control plane for AI agents, non-human identities, and LLM pipelines, with Walmart, Farmers Insurance, and Morgan Stanley as early proof-of-concept users.  Today I am Co-Founder & CEO of AgentSCM, helping people and agents code together with fewer collisions and merge conflicts.",
-    "I served on the Board of Directors for OnKöl from 2013 to 2021, offering a medical device hub that allows seniors to age in-home via device and provider connectivity.  I am excited to see what Electronic Caregiver does with the acquisition in the near future."
+  "summary": "I’ve spent over 30 years building teams, products and services. I still write code.",
+  "chapters": [
+    {
+      "title": "AI agents and authorization",
+      "paragraphs": [
+        "Now I am all-in on AI.  As CTO of EnforceAuth, I used AI-assisted development with a small team to build an authorization control plane for AI agents, non-human identities, and LLM pipelines, with Walmart, Farmers Insurance, and Morgan Stanley as early proof-of-concept users.  Today I am Co-Founder & CEO of AgentSCM, helping people and agents code together with fewer collisions and merge conflicts."
+      ]
+    },
+    {
+      "title": "Network telemetry, trading and mobile apps",
+      "paragraphs": [
+        "More recently, I have continued using all facets of technology: data, applications, devops, and go-to-market strategies. After global network telemetry data work at Subspace, massive scale market data work at Jump Trading and devops work at Fragile, I consulted for Margelo and Garden Computing, helping them and their customers build performant mobile applications in React Native."
+      ]
+    },
+    {
+      "title": "Location data and Spicy Golf",
+      "paragraphs": [
+        "My focus shifted to application and presentation layers.  At AirSage I joined as COO, and the team added a beautiful visualization layer on the otherwise bland data output via files.  Location data was brought to life with the new product.  I was also creating mobile applications as hobbies, including Spicy Golf, a mobile app that tracks complex golf points games."
+      ]
+    },
+    {
+      "title": "Hadoop and distributed systems",
+      "paragraphs": [
+        "Upon reading the Google papers for Bigtable, File System, and MapReduce, I joined the Hadoop community with open source patches to Hadoop and HBase.  I continued early-stage ventures with Cloudant, Verdeeco, and Heartbyte.  I then joined MapR as a sales engineer.  This was so I could experiment with go-to-market strategies for the future.  I also used these new data systems to revamp data platforms at Liaison, Kabbage, and AirSage."
+      ]
+    },
+    {
+      "title": "Restaurant pricing and my first startup",
+      "paragraphs": [
+        "I started out at RMS as employee #1.  With restaurant chain raw data, I layered data warehousing best practices to make menu item pricing adjustments based on demand, not food cost.  This maximized profits for the restaurant chains and the firm was wildly successful.  It still operates today.",
+        "This led to my first solo startup, offering hosted business intelligence to restaurant chains, instead of just the pricing analytics from RMS. Application service provider Mirus acquired the company in 2001 and I headed up technology for them.  They are still one of the largest vendors in the foodservice industry today."
+      ]
+    },
+    {
+      "title": "Board service at OnKöl",
+      "paragraphs": [
+        "I served on the Board of Directors for OnKöl from 2013 to 2021, offering a medical device hub that allows seniors to age in-home via device and provider connectivity.  I am excited to see what Electronic Caregiver does with the acquisition in the near future."
+      ]
+    }
   ],
   "skills": [
     { "name": "Technology Architecture", "level": 5 },

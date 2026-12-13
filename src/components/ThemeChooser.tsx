@@ -21,7 +21,7 @@ export function ThemeChooser() {
     };
 
     return (
-        <TouchableOpacity onPress={handleThemeChange} style={styles.themeButton}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={rt.themeName === "light" ? "Use dark theme" : "Use light theme"} onPress={handleThemeChange} style={styles.themeButton}>
             {renderThemeIcon()}
         </TouchableOpacity>
     );
